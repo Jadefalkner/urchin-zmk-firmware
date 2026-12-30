@@ -29,8 +29,49 @@
     tapping-term-ms = <170>;
 };
 
+// Tab/SYM: Layer greift, sobald eine andere Taste gedrückt und losgelassen wird
+&lt {
+    flavor = "balanced";
+};
+
 / {
     behaviors {
+        // --- Hold-Taps ---
+
+        // Space/AltGr: ohne require-prior-idle, damit Umlaute im Schreibfluss gehen
+        mt_thumb: mod_tap_thumb {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            bindings = <&kp>, <&kp>;
+        };
+
+        // Shift auf F: löst nur mit rechter Hand oder Daumen sofort aus
+        shift_l: shift_left_hand {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <5 6 7 8 9 15 16 17 18 19 25 26 27 28 29 30 31 32 33>;
+            hold-trigger-on-release;
+        };
+
+        // Shift auf J: löst nur mit linker Hand oder Daumen sofort aus
+        shift_r: shift_right_hand {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <0 1 2 3 4 10 11 12 13 14 20 21 22 23 24 30 31 32 33>;
+            hold-trigger-on-release;
+        };
+
         // --- Makros ---
 
         macro_0: macro0 {
@@ -181,16 +222,19 @@
         enter {
             bindings = <&kp ENTER>;
             key-positions = <16 17 18>;
+            layers = <0>;
         };
 
         semi {
             bindings = <&kp SEMI>;
             key-positions = <28 27>;
+            layers = <0>;
         };
 
         nav {
             bindings = <&mo 1>;
             key-positions = <22 23>;
+            layers = <0>;
         };
     };
 
@@ -206,10 +250,10 @@
         base_layer {
             label = "BASE";
             bindings = <
-&kp Q  &kp W        &kp E       &kp R        &kp T                &kp Z               &kp U          &td_ao      &kp O           &kp P
-&kp A  &mt LCTRL S  &mt LGUI D  &mt LSHFT F  &mt LEFT_ALT G       &mt LEFT_CONTROL H  &mt LSHIFT J   &mt LGUI K  &mt LEFT_ALT L  &kp SLASH
-&kp Y  &kp X        &kp C       &kp V        &kp B                &kp N               &kp M          &kp COMMA   &kp DOT         &kp MINUS
-                                &lt 2 TAB    &mt RIGHT_ALT SPACE  &mo 3               &kp BACKSPACE
+&kp Q  &kp W        &kp E       &kp R             &kp T                          &kp Z               &kp U              &td_ao      &kp O           &kp P
+&kp A  &mt LCTRL S  &mt LGUI D  &shift_l LSHFT F  &mt LEFT_ALT G                 &mt LEFT_CONTROL H  &shift_r LSHIFT J  &mt LGUI K  &mt LEFT_ALT L  &kp SLASH
+&kp Y  &kp X        &kp C       &kp V             &kp B                          &kp N               &kp M              &kp COMMA   &kp DOT         &kp MINUS
+                                &lt 2 TAB         &mt_thumb RIGHT_ALT SPACE      &mo 3               &kp BACKSPACE
             >;
         };
 
