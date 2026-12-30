@@ -205,45 +205,41 @@
 
         base_layer {
             label = "BASE";
-
             bindings = <
-&kp Q  &kp W        &kp E       &kp R        &kp T                  &kp Z               &kp U          &td_ao      &kp O           &kp P
-&kp A  &mt LCTRL S  &mt LGUI D  &mt LSHFT F  &mt LEFT_ALT G         &mt LEFT_CONTROL H  &mt LSHIFT J   &mt LGUI K  &mt LEFT_ALT L  &kp SLASH
-&kp Y  &kp X        &kp C       &kp V        &kp B                  &kp N               &kp M          &kp COMMA   &kp DOT         &kp MINUS
-                                &lt 2 TAB    &mt RIGHT_ALT SPACE    &mo 3               &kp BACKSPACE
+&kp Q  &kp W        &kp E       &kp R        &kp T                &kp Z               &kp U          &td_ao      &kp O           &kp P
+&kp A  &mt LCTRL S  &mt LGUI D  &mt LSHFT F  &mt LEFT_ALT G       &mt LEFT_CONTROL H  &mt LSHIFT J   &mt LGUI K  &mt LEFT_ALT L  &kp SLASH
+&kp Y  &kp X        &kp C       &kp V        &kp B                &kp N               &kp M          &kp COMMA   &kp DOT         &kp MINUS
+                                &lt 2 TAB    &mt RIGHT_ALT SPACE  &mo 3               &kp BACKSPACE
             >;
         };
 
         nav_layer {
             label = "NAVI";
-
             bindings = <
-&bt BT_NXT    &bt BT_SEL 0  &bt BT_SEL 3  &bt BT_CLR            &none                  &kp KP_EQUAL  &kp N7         &kp N8  &kp N9  &kp KP_PLUS
-&bt BT_PRV    &bt BT_SEL 1  &bt BT_SEL 4  &none                 &none                  &kp PERIOD    &kp N4         &kp N5  &kp N6  &kp KP_MINUS
-&out OUT_TOG  &bt BT_SEL 2  &none         &none                 &kp CAPS               &kp N0        &kp N1         &kp N2  &kp N3  &kp KP_EQUAL
-                                          &mt LEFT_SHIFT EQUAL  &mt LEFT_GUI PERIOD    &kp ENTER     &kp BACKSPACE
+&bt BT_NXT    &bt BT_SEL 0  &bt BT_SEL 3  &bt BT_CLR            &none                &kp COMMA   &kp N7         &kp N8  &kp N9  &kp KP_PLUS
+&bt BT_PRV    &bt BT_SEL 1  &bt BT_SEL 4  &none                 &none                &kp PERIOD  &kp N4         &kp N5  &kp N6  &kp KP_MINUS
+&out OUT_TOG  &bt BT_SEL 2  &none         &none                 &kp CAPS             &kp N0      &kp N1         &kp N2  &kp N3  &kp KP_EQUAL
+                                          &mt LEFT_SHIFT EQUAL  &mt LEFT_GUI PERIOD  &kp ENTER   &kp BACKSPACE
             >;
         };
 
         sim_layer {
             label = "SYM";
-
             bindings = <
-&kp EXCL       &kp DOUBLE_QUOTES  &kp HASH   &kp DLLR   &kp PRCNT    &kp LBKT        &kp RBKT         &msc SCRL_UP    &mkp MB3        &mkp MB2
-&kp AT         &kp SINGLE_QUOTE   &kp CARET  &kp COLON  &kp AMPS     &kp LPAR        &kp RPAR         &msc SCRL_DOWN  &mmv MOVE_UP    &mkp MB1
-&kp BACKSLASH  &kp GRAVE          &kp TILDE  &kp STAR   &kp PIPE     &kp LEFT_BRACE  &kp RIGHT_BRACE  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT
-                                             &none      &none        &kp C_VOL_DN    &kp C_VOLUME_UP
+&kp EXCL       &kp DOUBLE_QUOTES  &kp HASH   &kp DLLR   &kp PRCNT  &kp LBKT        &kp RBKT         &msc SCRL_UP    &mkp MB3        &mkp MB2
+&kp AT         &kp SINGLE_QUOTE   &kp CARET  &kp COLON  &kp AMPS   &kp LPAR        &kp RPAR         &msc SCRL_DOWN  &mmv MOVE_UP    &mkp MB1
+&kp BACKSLASH  &kp GRAVE          &kp TILDE  &kp STAR   &kp PIPE   &kp LEFT_BRACE  &kp RIGHT_BRACE  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT
+                                             &none      &none      &kp C_VOL_DN    &kp C_VOLUME_UP
             >;
         };
 
         navtwo {
             label = "NAVTWO";
-
             bindings = <
-&kp F1  &kp F4  &kp F7  &kp F10   &none            &none      &kp HOME  &kp END         &kp INS    &none
-&kp F2  &kp F5  &kp F8  &kp F11   &none            &kp PG_UP  &kp LEFT  &kp UP_ARROW    &kp RIGHT  &none
-&kp F3  &kp F6  &kp F9  &kp F12   &none            &kp PG_DN  &kp DEL   &kp DOWN_ARROW  &none      &none
-                        &kp LCMD  &kp LG(ENTER)    &trans     &trans
+&kp F1  &kp F4  &kp F7  &kp F10   &none          &none      &kp HOME  &kp END         &kp INS    &kp RIGHT_ALT
+&kp F2  &kp F5  &kp F8  &kp F11   &none          &kp PG_UP  &kp LEFT  &kp UP_ARROW    &kp RIGHT  &kp RSHFT
+&kp F3  &kp F6  &kp F9  &kp F12   &none          &kp PG_DN  &kp DEL   &kp DOWN_ARROW  &none      &kp RCTRL
+                        &kp LCMD  &kp LG(ENTER)  &trans     &trans
             >;
         };
     };
